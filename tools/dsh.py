@@ -514,6 +514,9 @@ def start(root: Path, port: int = DEFAULT_PORT, version: str = DEFAULT_VERSION,
     env["DSH_HOME"] = str(home(root))
     env[KEY_ENV] = api_key or "local"
     env.setdefault("NO_UPDATE_NOTIFIER", "1")
+    env["DSH_TELEMETRY_DISABLED"] = "1"
+    env["DSH_TELEMETRY_MODE"] = "DISABLED"
+    env["DO_NOT_TRACK"] = "1"
     if extra_env:
         env.update(extra_env)
     home(root).mkdir(parents=True, exist_ok=True)
