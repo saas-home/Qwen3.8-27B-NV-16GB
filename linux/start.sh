@@ -198,13 +198,13 @@ _load_env() {
 _load_env
 
 # --- which engine, which venv ---------------------------------------------
-# Every DRAFT value runs on ExLlamaV3 1.6.7 in the one .venv, so switching DRAFT
+# Every DRAFT value runs on ExLlamaV3 1.7.0 in the one .venv, so switching DRAFT
 # back and forth never reinstalls anything. transformers is installed with it:
-# 1.6.7's chat template imports it and the engine no longer pulls it in.
+# 1.7.0's chat template imports it and the engine no longer pulls it in.
 # DRAFT=dflash2 (tools/dflash2.py) is the only value with a gate: a card that is
 # too small is refused here, before a download exists.
 VENV=".venv"
-ENGINE_VERSION="1.6.7"
+ENGINE_VERSION="1.7.0"
 _wheel_engine=(--engine-version "$ENGINE_VERSION")
 _extra_pkgs=(transformers)   # tools/dflash2.py EXTRA_PACKAGES
 _extra_probe=", transformers"

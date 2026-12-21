@@ -5,7 +5,7 @@
   <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB"><img src="https://img.shields.io/badge/Target_GPU-RTX_4070_Ti_SUPER_(16GB)-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA 16GB" /></a>
   <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB"><img src="https://img.shields.io/badge/Context_Window-245%2C760_Tokens-007ACC?style=for-the-badge" alt="240k Context" /></a>
   <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB"><img src="https://img.shields.io/badge/Concurrency-PARALLEL%3D2_Continuous_Batching-8A2BE2?style=for-the-badge" alt="Continuous Batching" /></a>
-  <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB"><img src="https://img.shields.io/badge/Engine-ExLlamaV3_v1.6.7-success?style=for-the-badge" alt="ExLlamaV3" /></a>
+  <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB"><img src="https://img.shields.io/badge/Engine-ExLlamaV3_v1.7.0-success?style=for-the-badge" alt="ExLlamaV3" /></a>
   <a href="https://github.com/saas-home/Qwen3.8-27B-NV-16GB/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-orange?style=for-the-badge" alt="License" /></a>
 </p>
 
@@ -94,7 +94,7 @@ flowchart TD
         CPUCache["Host Secondary Prompt Cache<br/><code>CPU_CACHE_GB=24</code> (0.91s TTFT @ 200k)"]
     end
 
-    subgraph ENGINE["ExLlamaV3 v1.6.7 Serving Engine"]
+    subgraph ENGINE["ExLlamaV3 v1.7.0 Serving Engine"]
         Batcher["Continuous Batching Engine (PARALLEL=2)"]
         Clamp["Dynamic Headroom Clamping & Safety Guard"]
     end
@@ -139,7 +139,7 @@ cd Qwen3.8-27B-NV-16GB
 ```
 
 ### Step 2: Automated Environment Setup
-Run the setup script. It inspects your GPU, provisions the isolated `.venv/`, installs PyTorch cu128 and ExLlamaV3 v1.6.7, and downloads the 3.0 bpw EXL3 model weights:
+Run the setup script. It inspects your GPU, provisions the isolated `.venv/`, installs PyTorch cu128 and ExLlamaV3 v1.7.0, and downloads the 3.0 bpw EXL3 model weights:
 ```bash
 ./linux/setup.sh
 ```
@@ -154,7 +154,7 @@ CONTEXT_SIZE=245760
 GPU_MEM_GB=15.7
 
 # Engine & zero-VRAM n-gram drafting (ExLlamaV3 >= 1.6.7)
-EXL3_VERSION=1.6.7
+EXL3_VERSION=1.7.0
 NGRAM_MATCH_MIN=3
 
 # Asymmetric KV Cache (4-bit Keys / 3-bit Values — saves ~600 MiB vs int4)
@@ -391,7 +391,7 @@ For in-depth mathematical derivations, asymmetric quantization accuracy proofs a
 
 ## 🚀 Optional: `DRAFT=dflash2` (32 GB cards)
 
-`DRAFT=dflash2` replaces the MTP head with a separate drafter, a DFlash2 block-diffusion draft model. It is off by default. With `DRAFT` unset, `mtp` or `none` nothing below applies: same engine (1.6.7), same `.venv`, same flags, same downloads.
+`DRAFT=dflash2` replaces the MTP head with a separate drafter, a DFlash2 block-diffusion draft model. It is off by default. With `DRAFT` unset, `mtp` or `none` nothing below applies: same engine (1.7.0), same `.venv`, same flags, same downloads.
 
 ```bash
 DRAFT=dflash2        # in .env, then ./linux/start.sh

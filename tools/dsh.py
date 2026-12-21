@@ -56,7 +56,7 @@ from pathlib import Path
 # The version the kit is known to work with. `latest` follows the newest
 # release instead, which is the right setting while dsh is in developer
 # preview and moving fast - and the wrong one when a run has to reproduce.
-DEFAULT_VERSION = "0.2.2-rc.3"
+DEFAULT_VERSION = "0.2.3-alpha.4"
 DEFAULT_PORT = 3080
 
 

@@ -5,6 +5,10 @@ Notable changes to this kit. Newest first.
 ## Unreleased
 
 ### Fixed
+- **`NGRAM_MATCH_MIN` / `NGRAM_CORPUS` were not forwarded to `Generator(...)`**
+  in `tools/serve_openai.py` (`build_model`): the CLI flags were parsed by
+  `model_init.add_args` but omitted from the `Generator` constructor, leaving
+  host-side n-gram drafting inactive.
 - **SSRF in `image_url` (security audit F-1):** client-supplied http(s) image
   URLs are now validated before fetch — http(s) only, host must resolve, and
   every resolved address must be globally routable (loopback, private,
@@ -52,6 +56,12 @@ Notable changes to this kit. Newest first.
   helpers.
 
 ### Changed
+- **DeepSeek Harness pin raised to `0.2.3-alpha.4`** (`DSH_VERSION`,
+  `tools/dsh.py DEFAULT_VERSION`, `.env.example`, `.env`).
+- **ExLlamaV3 1.7.0 is now the default engine**, replacing 1.6.7 (adds Qwen4
+  variant support, ROCm dense-model fix, and improved dense prefill
+  performance; same prebuilt wheel matrix). Updated in `linux/start.sh`,
+  `tools/wheels.py`, `tools/dflash2.py`, `.env.example`, and the docs.
 - **Context window raised to 245,760 tokens (240k)** in the kit `.env`/`.env.example`
   (native model frame is 262,144), with `GPU_MEM_GB` at the 15.7 GB headless budget.
   Live-verified: server boots the 240k cache (13.85 GiB reserved) and prefilled a

@@ -5,10 +5,10 @@ Minimal OpenAI-compatible server for the EXL3 serving target.
 Drafter: MTP by default (`-dm mtp`; the draft head lives inside the target
 checkpoint, so there are no separate draft weights to download). Alternatives:
 no drafting at all (`-dm none`), or a separate draft model's directory
-(`-dm <dir>`), which is how DRAFT=dflash2 runs (it needs ExLlamaV3 1.6.7, see
+(`-dm <dir>`), which is how DRAFT=dflash2 runs (it needs ExLlamaV3 >= 1.6.7, see
 tools/dflash2.py). The launchers map the .env `DRAFT` knob onto these.
 
-Requires ExLlamaV3 >= 1.4.4 (the kit installs 1.6.7): the served quant
+Requires ExLlamaV3 >= 1.4.4 (the kit installs 1.7.0): the served quant
 carries a quantized vision tower (vision_bits 3), which only v1.4.4+ decodes
 correctly.
 
@@ -526,27 +526,30 @@ def build_model(argv, use_draft = True, add_draft_args = None):
     chunk_size = int(os.environ.get("CHUNK_SIZE", 0)) or getattr(args, "chunk_size", 4096) or 4096
     args.chunk_size = chunk_size
     print(f" == prefill chunk size: {chunk_size} tokens", flush = True)
+    gen_kwargs = dict(
+        cpu_cache_size = ccs_bytes,
+        max_batch_size = ambs,
+        max_chunk_size = chunk_size,
+    )
+    ngram_min = getattr(args, "ngram_match_min", 0) or 0
+    ngram_corpus = getattr(args, "ngram_corpus", None)
+    if ngram_min > 0:
+        gen_kwargs["ngram_match_min"] = ngram_min
+    if ngram_corpus:
+        gen_kwargs["ngram_corpus"] = ngram_corpus
     if _draft_args:
         # With the drafting options registered the engine always answers in its
         # 7-tuple form; a host-side n-gram drafter leaves draft_model None.
         model, config, cache, tokenizer, draft_model, draft_config, draft_cache = \
             model_init.init(args, progress = True)
-        generator = Generator(
-            model, cache, tokenizer,
-            draft_model = draft_model, draft_cache = draft_cache,
-            cpu_cache_size = ccs_bytes,
+        gen_kwargs.update(
+            draft_model = draft_model,
+            draft_cache = draft_cache,
             num_draft_tokens = dt,
-            max_batch_size = ambs,
-            max_chunk_size = chunk_size,
         )
     else:
         model, config, cache, tokenizer = model_init.init(args, progress = True)
-        generator = Generator(
-            model, cache, tokenizer,
-            cpu_cache_size = ccs_bytes,
-            max_batch_size = ambs,
-            max_chunk_size = chunk_size,
-        )
+    generator = Generator(model, cache, tokenizer, **gen_kwargs)
     return generator, tokenizer, config
 
 
